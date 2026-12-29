@@ -40,8 +40,8 @@ export default function Library() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Saved Library</h1>
-        <p className="text-sm text-slate-500">
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Saved Library</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">
           Browse, search, and revisit your saved essays, syllabi, doubts, code explanations, and note summaries.
         </p>
       </div>
@@ -90,8 +90,8 @@ export default function Library() {
                 onClick={() => setSelected(item)}
                 className={`cursor-pointer rounded-2xl border p-4 transition ${
                   selected?._id === item._id
-                    ? "border-indigo-500 bg-indigo-50/40"
-                    : "border-slate-200 bg-white hover:border-indigo-200"
+                    ? "border-indigo-500 bg-indigo-50/40 dark:bg-indigo-950/40"
+                    : "border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-indigo-200"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -119,12 +119,12 @@ export default function Library() {
           )}
         </div>
 
-        <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
           {selected ? (
             <div className="space-y-3">
-              <div className="border-b border-slate-100 pb-3">
-                <span className="text-xs font-semibold uppercase text-indigo-600">{selected.type}</span>
-                <h2 className="text-xl font-bold text-slate-900">{selected.title}</h2>
+              <div className="border-b border-slate-100 dark:border-slate-800 pb-3">
+                <span className="text-xs font-semibold uppercase text-indigo-600 dark:text-indigo-400">{selected.type}</span>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white">{selected.title}</h2>
               </div>
               <div className="overflow-y-auto max-h-[520px] pr-1">
                 <MarkdownRenderer content={selected.content} />

@@ -92,8 +92,8 @@ export default function AITools() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">AI Study Tools Suite</h1>
-          <p className="text-sm text-slate-500">Everything you generate is automatically saved to your Library.</p>
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">AI Study Tools Suite</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">Everything you generate is automatically saved to your Library.</p>
         </div>
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>
@@ -119,7 +119,7 @@ export default function AITools() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
           {tab === "syllabus" && (
             <>
               <input value={form.std} onChange={setField("std")} required placeholder="Grade / Class (e.g. Class 10)" className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm" />
@@ -189,9 +189,9 @@ export default function AITools() {
           </button>
         </form>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-bold text-slate-900">Result</h2>
+            <h2 className="font-bold text-slate-900 dark:text-white">Result</h2>
             {saved && (
               <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-600">
                 <CheckCircle2 className="h-3.5 w-3.5" /> Saved to Library

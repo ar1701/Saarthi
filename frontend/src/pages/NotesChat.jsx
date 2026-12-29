@@ -74,8 +74,8 @@ export default function NotesChat() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Chat with Your Notes / PDFs</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Chat with Your Notes / PDFs</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Upload PDF, TXT, or Markdown notes to summarize, chat with them, or turn them into quizzes & flashcards.
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function NotesChat() {
       <div className="grid gap-6 lg:grid-cols-5">
         <div className="lg:col-span-2 space-y-3">
           {docs.map((doc) => (
-            <div key={doc._id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3">
+            <div key={doc._id} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-sm space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
@@ -160,8 +160,8 @@ export default function NotesChat() {
           )}
         </div>
 
-        <div className="lg:col-span-3 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="font-bold text-slate-900 mb-3">
+        <div className="lg:col-span-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm">
+          <h2 className="font-bold text-slate-900 dark:text-white mb-3">
             {activeSummary ? `Summary: ${activeSummary.title}` : "Note Summary"}
           </h2>
           {activeSummary ? (

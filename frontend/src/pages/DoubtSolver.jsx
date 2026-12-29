@@ -55,8 +55,8 @@ export default function DoubtSolver() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Visual Doubt Solver</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Visual Doubt Solver</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Upload a photo of your textbook or homework problem (processed strictly in memory).
           </p>
         </div>
@@ -64,8 +64,8 @@ export default function DoubtSolver() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
-          <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50 p-6 cursor-pointer hover:border-indigo-400 transition">
+        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
+          <label className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 p-6 cursor-pointer hover:border-indigo-400 transition">
             {preview ? (
               <img src={preview} alt="Preview" className="max-h-64 rounded-xl object-contain" />
             ) : (
@@ -89,7 +89,7 @@ export default function DoubtSolver() {
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               placeholder="Optional: specify what you're stuck on..."
-              className="flex-1 rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 px-3.5 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             />
           </div>
 
@@ -109,9 +109,9 @@ export default function DoubtSolver() {
           </button>
         </form>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex flex-col">
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="font-bold text-slate-900">AI Solution</h2>
+            <h2 className="font-bold text-slate-900 dark:text-white">AI Solution</h2>
             {result && (
               <div className="flex items-center gap-2">
                 {saved && (

@@ -121,8 +121,8 @@ export default function Chat() {
   return (
     <div className="flex h-[calc(100vh-8rem)] gap-4">
       {/* Thread Sidebar */}
-      <aside className="hidden md:flex w-64 shrink-0 flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
-        <div className="p-3 border-b border-slate-100">
+      <aside className="hidden md:flex w-64 shrink-0 flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="p-3 border-b border-slate-100 dark:border-slate-800">
           <button
             onClick={startNewChat}
             className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
@@ -140,8 +140,8 @@ export default function Chat() {
               }}
               className={`group flex cursor-pointer items-center justify-between rounded-xl px-3 py-2.5 text-sm transition ${
                 activeThreadId === t._id
-                  ? "bg-indigo-50 text-indigo-700 font-semibold"
-                  : "text-slate-600 hover:bg-slate-50"
+                  ? "bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 font-semibold"
+                  : "text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
               }`}
             >
               <div className="flex items-center gap-2 min-w-0">
@@ -164,27 +164,27 @@ export default function Chat() {
       </aside>
 
       {/* Main Chat Panel */}
-      <div className="flex flex-1 flex-col rounded-2xl border border-slate-200 bg-white overflow-hidden">
+      <div className="flex flex-1 flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
         {/* Top bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 px-4 py-3">
           <div className="flex items-center gap-2">
-            <h1 className="font-bold text-slate-900">AI Study Tutor</h1>
-            <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+            <h1 className="font-bold text-slate-900 dark:text-white">AI Study Tutor</h1>
+            <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
               Streaming
             </span>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {documents.length > 0 && (
-              <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs">
+              <div className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-200">
                 <FileText className="h-3.5 w-3.5 text-indigo-500" />
                 <select
                   value={documentId}
                   onChange={(e) => setDocumentId(e.target.value)}
                   className="bg-transparent focus:outline-none max-w-[140px]"
                 >
-                  <option value="">No notes attached</option>
+                  <option value="" className="bg-white dark:bg-slate-800">No notes attached</option>
                   {documents.map((d) => (
-                    <option key={d._id} value={d._id}>{d.title}</option>
+                    <option key={d._id} value={d._id} className="bg-white dark:bg-slate-800">{d.title}</option>
                   ))}
                 </select>
               </div>
@@ -229,7 +229,7 @@ export default function Chat() {
                 className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm ${
                   msg.role === "user"
                     ? "bg-indigo-600 text-white"
-                    : "bg-slate-50 border border-slate-200 text-slate-800"
+                    : "bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100"
                 }`}
               >
                 {msg.role === "assistant" ? (
@@ -237,12 +237,12 @@ export default function Chat() {
                     {msg.content ? (
                       <MarkdownRenderer content={msg.content} />
                     ) : (
-                      <div className="flex items-center gap-2 text-slate-500">
+                      <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400">
                         <Loader2 className="h-4 w-4 animate-spin" /> Thinking...
                       </div>
                     )}
                     {msg.content && !streaming && (
-                      <div className="mt-2 flex justify-end border-t border-slate-200/70 pt-1.5">
+                      <div className="mt-2 flex justify-end border-t border-slate-200/70 dark:border-slate-700 pt-1.5">
                         <SpeakButton text={msg.content} language={language} />
                       </div>
                     )}
@@ -263,7 +263,7 @@ export default function Chat() {
         </div>
 
         {/* Input */}
-        <form onSubmit={handleSend} className="border-t border-slate-100 p-3 sm:p-4">
+        <form onSubmit={handleSend} className="border-t border-slate-100 dark:border-slate-800 p-3 sm:p-4">
           <div className="flex items-center gap-2">
             <VoiceInputButton
               language={language}
@@ -275,7 +275,7 @@ export default function Chat() {
               onChange={(e) => setInput(e.target.value)}
               placeholder={`Ask a question in ${language}...`}
               disabled={streaming}
-              className="flex-1 rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none"
             />
             <button
               type="submit"
