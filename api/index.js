@@ -1,4 +1,3 @@
-// Vercel serverless function entry point
-const app = require("../app.js");
+const app = require("../backend/src/app");
 
 module.exports = app;

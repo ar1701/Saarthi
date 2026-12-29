@@ -1,0 +1,90 @@
+const QuizResult = require("../models/QuizResult");
+const FlashcardDeck = require("../models/FlashcardDeck");
+const ChatThread = require("../models/ChatThread");
+const SavedItem = require("../models/SavedItem");
+const StudyDocument = require("../models/StudyDocument");
+
+async function getDashboard(req, res, next) {
+  try {
+    const userId = req.user._id;
+    const now = Date.now();
+
+    const [quizzes, decks, threads, savedCount, docsCount] = await Promise.all([
+      QuizResult.find({ user: userId }).sort({ completedAt: -1 }).limit(30).lean(),
+      FlashcardDeck.find({ user: userId }).lean(),
+      ChatThread.find({ user: userId })
+        .select("title updatedAt messages")
+        .sort({ updatedAt: -1 })
+        .limit(5)
+        .lean(),
+      SavedItem.countDocuments({ user: userId }),
+      StudyDocument.countDocuments({ user: userId }),
+    ]);
+
+    const totalCards = decks.reduce((sum, d) => sum + (d.cards?.length || 0), 0);
+    const dueCards = decks.reduce(
+      (sum, d) => sum + (d.cards || []).filter((c) => new Date(c.dueDate).getTime() <= now).length,
+      0
+    );
+
+    const avgQuizScore = quizzes.length
+      ? Math.round(quizzes.reduce((s, q) => s + q.score, 0) / quizzes.length)
+      : 0;
+
+    // Identify weak topics (avg score < 70%)
+    const topicMap = new Map();
+    for (const q of quizzes) {
+      const key = q.topic;
+      if (!topicMap.has(key)) topicMap.set(key, { topic: key, totalScore: 0, attempts: 0 });
+      const entry = topicMap.get(key);
+      entry.totalScore += q.score;
+      entry.attempts += 1;
+    }
+
+    const weakTopics = Array.from(topicMap.values())
+      .map((t) => ({
+        topic: t.topic,
+        avgScore: Math.round(t.totalScore / t.attempts),
+        attempts: t.attempts,
+      }))
+      .filter((t) => t.avgScore < 75)
+      .sort((a, b) => a.avgScore - b.avgScore)
+      .slice(0, 5);
+
+    const quizTrend = quizzes
+      .slice(0, 10)
+      .reverse()
+      .map((q) => ({
+        id: q._id,
+        topic: q.topic,
+        score: q.score,
+        mode: q.mode,
+        date: q.completedAt,
+      }));
+
+    return res.json({
+      user: req.user.toSafeObject(),
+      overview: {
+        avgQuizScore,
+        quizzesTaken: quizzes.length,
+        flashcardDecks: decks.length,
+        totalCards,
+        dueCards,
+        savedItems: savedCount,
+        documentsUploaded: docsCount,
+      },
+      weakTopics,
+      quizTrend,
+      recentChats: threads.map((t) => ({
+        _id: t._id,
+        title: t.title,
+        messageCount: t.messages?.length || 0,
+        updatedAt: t.updatedAt,
+      })),
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+module.exports = { getDashboard };

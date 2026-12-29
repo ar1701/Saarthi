@@ -1,96 +1,87 @@
-## Deployment Link - [Click Here !](https://vercel-saarthi.vercel.app/)
-### test-login
-#### username: ayushraj
-#### password: asdf
+# Saarthi v2.0 — AI-Powered Education Platform
 
-# Unleash the Power of _Saarthi_ - One Platform for Schools and Students
+Revived and restructured into a modern **React + Vite + Tailwind CSS** frontend and a clean **Express + MongoDB + OpenRouter** REST API backend, configured for **Vercel** deployment.
 
-![alt text](public/img/CodeCrew,jpg.jpeg)
-_Imagine a platform that revolutionizes education, empowering schools and students to thrive in the ever-evolving world. This is not a dream; it's the reality we're building with our innovative website!_
+## Architecture
 
-## _Inspiration_ -
-
-The education landscape, despite advancements in technology and societal shifts, often resembles a stagnant clock. This static approach leaves graduates unprepared for the ever-evolving demands of the modern world, even those with inherent capabilities. This challenge is particularly acute in rural areas, where limited access to contemporary knowledge can lead students to believe that curriculum alone guarantees success, a misconception hindering their potential. We believe it's time for a paradigm shift. This platform aims to disrupt the status quo, empowering students to transcend curriculum limitations and actively shape their futures.
-
-## _Emphasize Accessibility and Effortlessness:_
-
-- ### _24/7 AI-powered Chatbot:_
-
-  Struggling with a concept? Our intelligent chatbot is your friendly guide, ready to answer your questions anytime, anywhere. No more waiting for office hours!
-
-- ### _Visual Doubt Solving:_
-  Stuck on a textbook problem? Simply snap a picture, upload it, and get an explanation tailored to your specific needs. Visual learning on overdrive!
-
-## _Curriculum that Keeps Pace with the Times:_
-
-- ### _Dynamic Curriculum Updates:_
-
-  Our curriculum stays ahead of the curve, seamlessly integrating the latest advancements in both tech and non-tech fields. Ensure your students are equipped with the most relevant knowledge for the future.
-
-- ### _Trending Topics Demystified:_
-  Dive deep into the hottest topics in the world today. Uncover foundational concepts and explore possibilities through engaging content. Future-proof your skillset with every click.
-
-## _Empowering Schools, Franchising Success:_
-
-- Effortless Franchise Management: We provide a seamless franchise system, allowing schools to leverage our cutting-edge features and instantly enhance their educational offerings. Say goodbye to complex setups, embrace a future-proof learning environment.
-
-## _Your Feedback Matters:_
-
-- Continuous Improvement through Feedback: We believe in evolving with your needs. Share your feedback through a user-friendly system, allowing us to constantly improve the platform's experience and deliver the best possible service.
-
-## _What's next for Saarthi -_
-
-### _Attendance Made Easy (and Secure):_
-
-Image-Based Attendance System: Eliminate tedious roll calls! Our secure, image-based system ensures accurate attendance tracking while saving valuable class time.
-No more room for errors, just efficient attendance management.
-
-## _Personalized Career Assistance:_
-
-- Whether your passion lies in online learning, traditional classrooms, or something entirely different, we'll guide you. Explore options, find the perfect fit, and chart your career map with confidence.
-- Human Touch & AI Insights: Combine the best of both worlds with our online and offline assistants. Get personalized advice from experts and let AI analyze your strengths to suggest ideal career paths.
-
-## _Challenges we faced_ -
-
-- _Integrating Chatbot with Website._
-- _leveraging cutting-edge APIs like Vertex and Gemini._
-- _While integrating Face-Recognition for attendance management._
-
-## _Technologies & Tools Used -_
-
-- _Frontend: HTML, CSS, JavaScript_
-- _Backend: NodeJS, ExpressJS, MongoDB Atlas_
-- _Framework: BootStrap, ejs_
-- _Deployment: Render_
-- _Google Tools: Vertex AI, Gemini(API)_
-
-## _Environment Setup -_
-
-To run this project locally, you need to set up the following environment variables in a `.env` file:
-
+```text
+Saarthi/
+├── api/index.js              # Vercel serverless entry point -> Express app
+├── backend/
+│   ├── package.json
+│   └── src/
+│       ├── app.js            # Express middleware, CORS, Helmet, rate limiting, DB connection
+│       ├── server.js         # Local dev entry point
+│       ├── config/           # env.js, db.js (cached serverless Mongoose connection)
+│       ├── models/           # User, Profile, ChatThread, SavedItem, FlashcardDeck, QuizResult, StudyDocument
+│       ├── middleware/       # JWT auth (HttpOnly cookie + Bearer), in-memory multer upload, error handler
+│       ├── services/         # OpenRouter LLM (text, SSE streaming, vision), gamification, PDF/text parser
+│       ├── controllers/      # auth, ai, chat, quiz, flashcards, library, documents, dashboard
+│       └── routes/           # /api/* REST routes
+├── frontend/
+│   ├── public/img/           # Preserved Saarthi images & assets
+│   ├── package.json
+│   └── src/
+│       ├── api/client.js     # Fetch + SSE streaming helper
+│       ├── context/          # AuthContext (JWT, XP, streak, badges)
+│       ├── components/       # Layouts, Navbar, Footer, Markdown/KaTeX renderer, Voice & Language controls
+│       └── pages/            # Public pages + protected study workspace
+├── package.json              # Root scripts + backend dependencies for Vercel
+├── vercel.json               # Builds frontend/dist & routes /api/* to api/index.js
+└── .env.example
 ```
-# Google Generative AI API Key
-GEMINI_API_KEY=your_gemini_api_key_here
 
-# MongoDB Atlas Connection String
-ATLASDB_URL=your_mongodb_atlas_connection_string_here
+## Features
 
-# Session Secret
-SECRET=your_session_secret_here
+- **Public Pages (no login required):** Landing, AI Services, About, Team, Testimonials, Contact, Privacy/Terms/Cookies.
+- **Modern Auth:** Username/email + password with `bcryptjs` password hashing and `JWT` in HttpOnly cookies (plus Bearer fallback).
+- **OpenRouter LLM Integration:** Works with any text or vision model via `OPENROUTER_MODEL` and `OPENROUTER_VISION_MODEL`.
+- **In-Memory Uploads (No Cloudinary needed):** Problem images and PDF/TXT/MD study notes are processed directly in memory — Vercel serverless-ready.
+- **Streaming AI Study Chat:** Persistent chat threads in MongoDB with real-time SSE streaming, Markdown + LaTeX math (`KaTeX`), voice input/output, and multilingual support (English, Hindi, Hinglish, Bengali, Tamil, Telugu, Marathi, Gujarati).
+- **Chat with Your Notes / PDFs:** Upload notes, generate exam summaries, chat grounded in your material, or create quizzes & flashcards from them.
+- **Interactive Flashcards:** 3D flip-card decks with SM-2-lite spaced repetition scheduling and due-today counts.
+- **Quiz & Timed Exam Mode:** Practice and timed mock tests with explanations, quiz history, and automatic weak-topic detection.
+- **AI Study Tools Suite:** NEP 2020 Syllabus Generator, Essay Writer, Code Explainer, Study Planner, and Quick Ask — all auto-saved to your **Saved Library**.
+- **Personal Study Dashboard & Gamification:** XP, levels, daily streaks, badges, quiz score trends, and weak topics.
+- **Grade / CGPA Calculator:** Interactive 10-point GPA and percentage estimator.
 
-# Cloudinary Configuration (if using cloud storage)
-CLOUD_NAME=your_cloudinary_cloud_name
-CLOUD_API_KEY=your_cloudinary_api_key
-CLOUD_SECRET_KEY=your_cloudinary_secret_key
+## Environment Variables
 
-# Node Environment
+Copy `.env.example` to `.env` (and add the same variables in Vercel Project Settings):
+
+```env
+ATLASDB_URL=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/saarthi?retryWrites=true&w=majority
+JWT_SECRET=your-long-random-secret-key
+OPENROUTER_API_KEY=sk-or-v1-your-openrouter-api-key
+OPENROUTER_MODEL=openai/gpt-4o-mini
+OPENROUTER_VISION_MODEL=openai/gpt-4o-mini
+OPENROUTER_SITE_URL=https://your-vercel-domain.vercel.app
+OPENROUTER_APP_NAME=Saarthi
+PORT=5001
 NODE_ENV=development
+CLIENT_URL=http://localhost:5173
 ```
 
-**Note:** Make sure to replace the placeholder values with your actual API keys and configuration details.
+## Local Development
 
-## _Buisness Model_ -
+```bash
+# Install all dependencies (root, backend, frontend)
+npm run install:all
 
-- Sponsorships and Partnerships: Collaborate with government agencies, NGOs, corporate sponsors, and educational institutions to sponsor youth programs, workshops, and community projects on the platform.
-- Advertising and Sponsorship: Generate revenue through targeted advertising and sponsorship opportunities, showcasing products and services relevant to youth audiences.
-- Membership Fees: Offer subscription-based access to premium features and services on the platform for Schools.
+# Run backend (port 5000) and frontend (port 5173) together
+npm run dev
+```
+
+Or separately:
+
+```bash
+npm run dev:backend
+npm run dev:frontend
+```
+
+## Deploying to Vercel
+
+1. Push this repo to GitHub.
+2. Ensure Vercel uses the repository root (reads `vercel.json`).
+3. Set `ATLASDB_URL`, `JWT_SECRET`, `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, and `OPENROUTER_VISION_MODEL` in Vercel Environment Variables.
+4. Deploy! Vercel builds `frontend/dist` and serves `/api/*` via `api/index.js`.
