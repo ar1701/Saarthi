@@ -30,8 +30,8 @@ export default function GradeCalculator() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-extrabold text-slate-900">Grade & CGPA Calculator</h1>
-        <p className="text-sm text-slate-500">Calculate your weighted GPA (10-point scale) and estimated percentage.</p>
+        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Grade & CGPA Calculator</h1>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Calculate your weighted GPA (10-point scale) and estimated percentage.</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -39,17 +39,17 @@ export default function GradeCalculator() {
           <p className="text-xs font-semibold uppercase text-indigo-200">SGPA / CGPA</p>
           <p className="mt-1 text-3xl font-extrabold">{gpa}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase text-slate-500">Est. Percentage</p>
-          <p className="mt-1 text-3xl font-extrabold text-slate-900">{percentage}%</p>
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Est. Percentage</p>
+          <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">{percentage}%</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <p className="text-xs font-semibold uppercase text-slate-500">Total Credits</p>
-          <p className="mt-1 text-3xl font-extrabold text-slate-900">{totalCredits}</p>
+        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+          <p className="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400">Total Credits</p>
+          <p className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">{totalCredits}</p>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-3">
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-3">
         {rows.map((r, i) => (
           <div key={i} className="grid grid-cols-12 gap-2 items-center">
             <input

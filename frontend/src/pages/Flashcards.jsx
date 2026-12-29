@@ -91,8 +91,8 @@ export default function Flashcards() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-xl font-extrabold text-slate-900">{activeDeck.title}</h1>
-            <p className="text-xs text-slate-500">
+            <h1 className="text-xl font-extrabold text-slate-900 dark:text-white">{activeDeck.title}</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Card {cardIndex + 1} of {activeDeck.cards.length} • Click card to flip
             </p>
           </div>
@@ -111,11 +111,11 @@ export default function Flashcards() {
               flipped ? "rotate-y-180" : ""
             }`}
           >
-            <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-lg backface-hidden">
-              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 mb-3">
+            <div className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-8 text-center shadow-lg backface-hidden">
+              <span className="text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">
                 Question
               </span>
-              <p className="text-xl font-bold text-slate-900">{card.question}</p>
+              <p className="text-xl font-bold text-slate-900 dark:text-white">{card.question}</p>
               {card.hint && <p className="mt-4 text-xs text-slate-400">Hint: {card.hint}</p>}
               <span className="mt-6 inline-flex items-center gap-1 text-xs text-slate-400">
                 <RotateCw className="h-3.5 w-3.5" /> Tap to reveal answer
@@ -157,15 +157,15 @@ export default function Flashcards() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Interactive Flashcards</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Interactive Flashcards</h1>
+          <p className="text-sm text-slate-500 dark:text-slate-400">
             Generate flip-card decks powered by spaced repetition to remember concepts longer.
           </p>
         </div>
         <LanguageSelect value={language} onChange={setLanguage} />
       </div>
 
-      <form onSubmit={handleGenerate} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm space-y-4">
+      <form onSubmit={handleGenerate} className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm space-y-4">
         <div className="grid gap-3 md:grid-cols-4">
           <input
             value={topic}
@@ -227,10 +227,10 @@ export default function Flashcards() {
               setCardIndex(0);
               setFlipped(false);
             }}
-            className="cursor-pointer rounded-2xl border border-slate-200 bg-white p-5 shadow-sm hover:border-indigo-300 hover:shadow-md transition"
+            className="cursor-pointer rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm hover:border-indigo-400 hover:shadow-md transition"
           >
             <div className="flex items-start justify-between">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
                 <Layers className="h-5 w-5" />
               </div>
               <button
@@ -240,10 +240,10 @@ export default function Flashcards() {
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
-            <h3 className="mt-3 font-bold text-slate-900">{deck.title}</h3>
-            <p className="text-xs text-slate-500">{deck.subject}</p>
+            <h3 className="mt-3 font-bold text-slate-900 dark:text-white">{deck.title}</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">{deck.subject}</p>
             <div className="mt-4 flex items-center justify-between text-xs font-semibold">
-              <span className="text-slate-600">{deck.cardCount} cards</span>
+              <span className="text-slate-600 dark:text-slate-300">{deck.cardCount} cards</span>
               <span className="rounded-full bg-amber-50 px-2.5 py-0.5 text-amber-700">
                 {deck.dueCount} due
               </span>
