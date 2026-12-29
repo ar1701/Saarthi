@@ -9,7 +9,7 @@ import {
   Trophy,
   Sparkles,
   Bookmark,
-  Calculator,
+  TrendingUp,
   User,
   LogOut,
   GraduationCap,
@@ -32,7 +32,7 @@ const NAV_ITEMS = [
   { to: "/quiz", label: "Quiz & Exam", icon: Trophy },
   { to: "/tools", label: "AI Tools", icon: Sparkles },
   { to: "/library", label: "Saved Library", icon: Bookmark },
-  { to: "/grading", label: "Grade Calculator", icon: Calculator },
+  { to: "/performance", label: "Performance", icon: TrendingUp },
   { to: "/profile", label: "Profile Settings", icon: User },
 ];
 

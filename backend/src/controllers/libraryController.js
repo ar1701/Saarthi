@@ -3,19 +3,30 @@ const SavedItem = require("../models/SavedItem");
 async function listItems(req, res, next) {
   try {
     const { type, q } = req.query;
-    const filter = { user: req.user._id };
+    const match = { user: req.user._id };
     if (type && type !== "all") {
-      filter.type = type;
+      match.type = type;
     }
     if (q && q.trim()) {
       const regex = new RegExp(q.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
-      filter.$or = [{ title: regex }, { content: regex }];
+      match.$or = [{ title: regex }, { content: regex }];
     }
 
-    const items = await SavedItem.find(filter)
-      .sort({ createdAt: -1 })
-      .limit(100)
-      .lean();
+    // Fast lightweight list: return only a short preview instead of huge full content bodies
+    const items = await SavedItem.aggregate([
+      { $match: match },
+      { $sort: { createdAt: -1 } },
+      { $limit: 100 },
+      {
+        $project: {
+          type: 1,
+          title: 1,
+          createdAt: 1,
+          updatedAt: 1,
+          preview: { $substrCP: ["$content", 0, 140] },
+        },
+      },
+    ]);
 
     return res.json({ items });
   } catch (err) {
@@ -25,7 +36,7 @@ async function listItems(req, res, next) {
 
 async function getItem(req, res, next) {
   try {
-    const item = await SavedItem.findOne({ _id: req.params.id, user: req.user._id });
+    const item = await SavedItem.findOne({ _id: req.params.id, user: req.user._id }).lean();
     if (!item) return res.status(404).json({ error: "Saved item not found." });
     return res.json({ item });
   } catch (err) {

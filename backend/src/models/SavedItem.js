@@ -35,4 +35,7 @@ const savedItemSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+savedItemSchema.index({ user: 1, createdAt: -1 });
+savedItemSchema.index({ user: 1, type: 1, createdAt: -1 });
+
 module.exports = mongoose.model("SavedItem", savedItemSchema);

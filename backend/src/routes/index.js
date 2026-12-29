@@ -7,6 +7,7 @@ const flashcardRoutes = require("./flashcardRoutes");
 const libraryRoutes = require("./libraryRoutes");
 const documentRoutes = require("./documentRoutes");
 const dashboardRoutes = require("./dashboardRoutes");
+const contactRoutes = require("./contactRoutes");
 const { getConfigWarnings } = require("../config/env");
 
 const router = express.Router();
@@ -28,5 +29,6 @@ router.use("/flashcards", flashcardRoutes);
 router.use("/library", libraryRoutes);
 router.use("/documents", documentRoutes);
 router.use("/dashboard", dashboardRoutes);
+router.use("/contact", contactRoutes);
 
 module.exports = router;

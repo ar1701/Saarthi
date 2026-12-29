@@ -22,7 +22,7 @@ import Flashcards from "./pages/Flashcards";
 import QuizGenerator from "./pages/QuizGenerator";
 import AITools from "./pages/AITools";
 import Library from "./pages/Library";
-import GradeCalculator from "./pages/GradeCalculator";
+import Performance from "./pages/Performance";
 import Profile from "./pages/Profile";
 
 export default function App() {
@@ -59,7 +59,7 @@ export default function App() {
         <Route path="/quiz" element={<QuizGenerator />} />
         <Route path="/tools" element={<AITools />} />
         <Route path="/library" element={<Library />} />
-        <Route path="/grading" element={<GradeCalculator />} />
+        <Route path="/performance" element={<Performance />} />
         <Route path="/profile" element={<Profile />} />
       </Route>
 
