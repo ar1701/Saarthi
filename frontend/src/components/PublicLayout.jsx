@@ -5,7 +5,7 @@ import Footer from "./Footer";
 
 export default function PublicLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950 transition-colors">
+    <div className="flex min-h-screen flex-col transition-colors">
       <Navbar />
       <main className="flex-1">
         <Outlet />
