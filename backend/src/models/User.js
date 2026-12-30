@@ -69,6 +69,10 @@ const userSchema = new mongoose.Schema(
       flashcardsReviewed: { type: Number, default: 0 },
       notesUploaded: { type: Number, default: 0 },
     },
+    dailyMission: {
+      dateKey: { type: String, default: null },
+      acceptedAt: { type: Date, default: null },
+    },
   },
   { timestamps: true }
 );

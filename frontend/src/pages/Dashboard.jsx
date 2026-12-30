@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Flame,
   Zap,
@@ -28,14 +28,25 @@ const CHALLENGES = [
   { text: "Ask AI Study Buddy to explain a hard topic like you're 10!", to: "/chat" },
 ];
 
+function getTodayDateKey() {
+  const d = new Date();
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 export default function Dashboard() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [acceptingMission, setAcceptingMission] = useState(false);
 
   useEffect(() => {
-    apiFetch("/dashboard")
+    const dateKey = getTodayDateKey();
+    apiFetch(`/dashboard?dateKey=${dateKey}`)
       .then(setData)
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
@@ -61,6 +72,31 @@ export default function Dashboard() {
   const profileUser = data?.user || user;
   const stats = profileUser?.stats || {};
   const dailyChallenge = CHALLENGES[new Date().getDay() % CHALLENGES.length];
+  const missionAccepted = Boolean(data?.dailyMission?.accepted);
+
+  const handleAcceptMission = async () => {
+    if (missionAccepted) {
+      navigate(dailyChallenge.to);
+      return;
+    }
+
+    setAcceptingMission(true);
+    try {
+      const res = await apiFetch("/dashboard/mission/accept", {
+        method: "POST",
+        body: { dateKey: getTodayDateKey() },
+      });
+      setData((prev) => ({
+        ...prev,
+        dailyMission: res.dailyMission,
+      }));
+      navigate(dailyChallenge.to);
+    } catch {
+      navigate(dailyChallenge.to);
+    } finally {
+      setAcceptingMission(false);
+    }
+  };
 
   const quests = [
     { label: "Chat with AI Buddy", xp: "+8 XP", done: (stats.chatsSent || 0) >= 1, to: "/chat" },
@@ -113,16 +149,57 @@ export default function Dashboard() {
       </div>
 
       {/* Daily Mission Strip */}
-      <div className="card-pop flex flex-wrap items-center justify-between gap-4 border-l-8 border-l-amber-400 bg-amber-50/70 dark:bg-amber-950/20 px-6 py-4">
+      <div
+        className={`card-pop flex flex-wrap items-center justify-between gap-4 border-l-8 px-6 py-4 transition-colors ${
+          missionAccepted
+            ? "border-l-emerald-400 bg-emerald-50/70 dark:bg-emerald-950/20"
+            : "border-l-amber-400 bg-amber-50/70 dark:bg-amber-950/20"
+        }`}
+      >
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-            Today's Mission
-          </p>
+          <div className="flex items-center gap-2">
+            <p
+              className={`text-xs font-extrabold uppercase tracking-wider ${
+                missionAccepted
+                  ? "text-emerald-600 dark:text-emerald-400"
+                  : "text-amber-600 dark:text-amber-400"
+              }`}
+            >
+              Today's Mission
+            </p>
+            {missionAccepted && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-200/80 dark:bg-emerald-900/60 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-800 dark:text-emerald-300">
+                <CheckCircle2 className="h-3 w-3" /> Accepted
+              </span>
+            )}
+          </div>
           <p className="font-display text-lg font-bold text-slate-900 dark:text-white">{dailyChallenge.text}</p>
+          {missionAccepted && (
+            <p className="mt-0.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+              Awesome! You&apos;ve accepted today&apos;s mission — jump back in anytime.
+            </p>
+          )}
         </div>
-        <Link to={dailyChallenge.to} className="btn-coral px-5 py-2.5 text-sm">
-          Accept Mission <ArrowRight className="h-4 w-4" />
-        </Link>
+        <button
+          type="button"
+          onClick={handleAcceptMission}
+          disabled={acceptingMission}
+          className={`${missionAccepted ? "btn-mint" : "btn-coral"} px-5 py-2.5 text-sm disabled:opacity-70`}
+        >
+          {acceptingMission ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" /> Accepting...
+            </>
+          ) : missionAccepted ? (
+            <>
+              Continue Mission <ArrowRight className="h-4 w-4" />
+            </>
+          ) : (
+            <>
+              Accept Mission <ArrowRight className="h-4 w-4" />
+            </>
+          )}
+        </button>
       </div>
 
       {/* Colorful Stat Tiles */}

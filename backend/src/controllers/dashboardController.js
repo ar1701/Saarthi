@@ -4,10 +4,19 @@ const ChatThread = require("../models/ChatThread");
 const SavedItem = require("../models/SavedItem");
 const StudyDocument = require("../models/StudyDocument");
 
+function resolveDateKey(value) {
+  if (typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return value;
+  }
+  return new Date().toISOString().slice(0, 10);
+}
+
 async function getDashboard(req, res, next) {
   try {
     const userId = req.user._id;
     const now = Date.now();
+    const todayKey = resolveDateKey(req.query.dateKey);
+    const isMissionAcceptedToday = req.user.dailyMission?.dateKey === todayKey;
 
     const [quizzes, decks, threads, savedCount, docsCount] = await Promise.all([
       QuizResult.find({ user: userId }).sort({ completedAt: -1 }).limit(30).lean(),
@@ -81,6 +90,11 @@ async function getDashboard(req, res, next) {
       },
       weakTopics,
       quizTrend,
+      dailyMission: {
+        dateKey: todayKey,
+        accepted: isMissionAcceptedToday,
+        acceptedAt: isMissionAcceptedToday ? req.user.dailyMission.acceptedAt : null,
+      },
       recentChats: threads.map((t) => ({
         _id: t._id,
         title: t.title,
@@ -93,4 +107,30 @@ async function getDashboard(req, res, next) {
   }
 }
 
-module.exports = { getDashboard };
+async function acceptDailyMission(req, res, next) {
+  try {
+    const todayKey = resolveDateKey(req.body?.dateKey);
+    const alreadyAccepted = req.user.dailyMission?.dateKey === todayKey;
+
+    if (!alreadyAccepted) {
+      req.user.dailyMission = {
+        dateKey: todayKey,
+        acceptedAt: new Date(),
+      };
+      await req.user.save();
+    }
+
+    return res.json({
+      dailyMission: {
+        dateKey: todayKey,
+        accepted: true,
+        acceptedAt: req.user.dailyMission.acceptedAt,
+      },
+      alreadyAccepted,
+    });
+  } catch (err) {
+    return next(err);
+  }
+}
+
+module.exports = { getDashboard, acceptDailyMission };
