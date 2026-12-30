@@ -45,12 +45,18 @@ export default function Performance() {
   const stats = profileUser?.stats || {};
   const overview = dashboard?.overview || {};
 
-  // Compute topic mastery across all quiz attempts
+  // Compute topic mastery across all quiz attempts (case-insensitive grouping)
   const topicMap = new Map();
   for (const q of history) {
-    const key = q.topic || "General";
-    if (!topicMap.has(key)) topicMap.set(key, { topic: key, total: 0, count: 0, best: 0 });
+    const rawTopic = (q.topic || "General").trim().replace(/\s+/g, " ");
+    const key = rawTopic.toLowerCase();
+    if (!topicMap.has(key)) {
+      topicMap.set(key, { topic: rawTopic, total: 0, count: 0, best: 0 });
+    }
     const entry = topicMap.get(key);
+    if (entry.topic === entry.topic.toLowerCase() && rawTopic !== rawTopic.toLowerCase()) {
+      entry.topic = rawTopic;
+    }
     entry.total += q.score;
     entry.count += 1;
     entry.best = Math.max(entry.best, q.score);

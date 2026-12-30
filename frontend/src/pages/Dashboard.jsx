@@ -22,10 +22,10 @@ import { apiFetch } from "../api/client";
 import { useAuth } from "../context/AuthContext";
 
 const CHALLENGES = [
-  "Solve 1 tough math or physics doubt using Snap & Solve!",
-  "Beat your best score in a Timed Quiz Arena match!",
-  "Upload a chapter PDF and turn it into flashcards!",
-  "Ask AI Study Buddy to explain a hard topic like you're 10!",
+  { text: "Solve 1 tough math or physics doubt using Snap & Solve!", to: "/doubts" },
+  { text: "Beat your best score in a Timed Quiz Arena match!", to: "/quiz" },
+  { text: "Upload a chapter PDF and turn it into flashcards!", to: "/notes" },
+  { text: "Ask AI Study Buddy to explain a hard topic like you're 10!", to: "/chat" },
 ];
 
 export default function Dashboard() {
@@ -118,9 +118,9 @@ export default function Dashboard() {
           <p className="text-xs font-extrabold uppercase tracking-wider text-amber-600 dark:text-amber-400">
             Today's Mission
           </p>
-          <p className="font-display text-lg font-bold text-slate-900 dark:text-white">{dailyChallenge}</p>
+          <p className="font-display text-lg font-bold text-slate-900 dark:text-white">{dailyChallenge.text}</p>
         </div>
-        <Link to="/quiz" className="btn-coral px-5 py-2.5 text-sm">
+        <Link to={dailyChallenge.to} className="btn-coral px-5 py-2.5 text-sm">
           Accept Mission <ArrowRight className="h-4 w-4" />
         </Link>
       </div>

@@ -31,12 +31,18 @@ async function getDashboard(req, res, next) {
       ? Math.round(quizzes.reduce((s, q) => s + q.score, 0) / quizzes.length)
       : 0;
 
-    // Identify weak topics (avg score < 70%)
+    // Identify weak topics (avg score < 75%, case-insensitive grouping)
     const topicMap = new Map();
     for (const q of quizzes) {
-      const key = q.topic;
-      if (!topicMap.has(key)) topicMap.set(key, { topic: key, totalScore: 0, attempts: 0 });
+      const rawTopic = (q.topic || "General").trim().replace(/\s+/g, " ");
+      const key = rawTopic.toLowerCase();
+      if (!topicMap.has(key)) {
+        topicMap.set(key, { topic: rawTopic, totalScore: 0, attempts: 0 });
+      }
       const entry = topicMap.get(key);
+      if (entry.topic === entry.topic.toLowerCase() && rawTopic !== rawTopic.toLowerCase()) {
+        entry.topic = rawTopic;
+      }
       entry.totalScore += q.score;
       entry.attempts += 1;
     }
