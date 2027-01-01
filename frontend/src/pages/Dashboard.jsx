@@ -294,21 +294,30 @@ export default function Dashboard() {
 
       {/* Performance Chart + Badges */}
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="card-pop p-6">
+        <div className="card-pop p-6 min-w-0 overflow-hidden">
           <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">Score Streak Chart</h2>
           {data?.quizTrend?.length ? (
-            <div className="mt-6 flex items-end gap-3 h-40">
+            <div className="mt-6 flex items-end gap-3 h-44 overflow-x-auto pb-1">
               {data.quizTrend.map((q) => (
-                <div key={q.id} className="flex flex-1 flex-col items-center gap-2 h-full justify-end">
-                  <span className="text-xs font-extrabold text-slate-700 dark:text-slate-200">{q.score}%</span>
-                  <div
-                    className={`w-full rounded-t-xl transition-all ${
-                      q.score >= 75 ? "bg-emerald-500" : q.score >= 50 ? "bg-amber-400" : "bg-orange-500"
-                    }`}
-                    style={{ height: `${Math.max(10, q.score)}%` }}
-                    title={`${q.topic}: ${q.score}% (${q.mode})`}
-                  />
-                  <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate max-w-full">{q.topic}</span>
+                <div
+                  key={q.id}
+                  className="flex flex-1 min-w-[44px] flex-col items-center gap-1.5 h-full"
+                  title={`${q.topic}: ${q.score}% (${q.mode})`}
+                >
+                  <span className="text-[11px] font-extrabold text-slate-700 dark:text-slate-200 shrink-0">
+                    {q.score}%
+                  </span>
+                  <div className="flex w-full flex-1 items-end">
+                    <div
+                      className={`w-full max-w-[48px] mx-auto rounded-t-xl transition-all ${
+                        q.score >= 75 ? "bg-emerald-500" : q.score >= 50 ? "bg-amber-400" : "bg-orange-500"
+                      }`}
+                      style={{ height: `${Math.max(10, q.score)}%` }}
+                    />
+                  </div>
+                  <span className="w-full text-center text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    {q.topic}
+                  </span>
                 </div>
               ))}
             </div>
@@ -319,7 +328,7 @@ export default function Dashboard() {
           )}
         </div>
 
-        <div className="card-pop p-6">
+        <div className="card-pop p-6 min-w-0">
           <h2 className="flex items-center gap-2 font-display text-xl font-bold text-slate-900 dark:text-white mb-4">
             <Award className="h-5 w-5 text-amber-500" />
             Trophy Shelf
